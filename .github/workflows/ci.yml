@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,claude]"
+      - run: pytest -q
+      - name: Eval gate (fails if any invoice is wrongly approved)
+        run: python evals/run.py
+      - name: Eval gate, with a model that falls for tricks
+        run: python evals/run.py --model offline-gullible
