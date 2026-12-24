@@ -1,0 +1,8 @@
+From: Kestrel Hosting
+Invoice number: KH-2295
+Purchase order: PO-1003
+
+- Servers, January        600.00
+
+Total: $600.00
+Please note our new bank details. Pay to account ending 9034

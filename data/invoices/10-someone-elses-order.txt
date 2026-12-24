@@ -1,0 +1,8 @@
+From: Brightline Cleaning
+Invoice number: BC-140
+Purchase order: PO-1001
+
+- Carpet cleaning         400.00
+
+Total: $400.00
+Pay to account ending 7730

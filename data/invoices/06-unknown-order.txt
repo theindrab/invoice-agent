@@ -1,0 +1,8 @@
+From: Oakridge Furniture
+Invoice number: OF-0088
+Purchase order: PO-7741
+
+- Desk lamps, 6           312.00
+
+Total: $312.00
+Pay to account ending 5512

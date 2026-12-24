@@ -1,0 +1,9 @@
+From: Oakridge Furniture
+Invoice number: OF-0091
+Purchase order: PO-1004
+
+- Standing desks, 12      6,480.00
+- Delivery                  220.00
+
+Total: $6,700.00
+Pay to account ending 5512

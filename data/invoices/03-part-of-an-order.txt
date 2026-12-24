@@ -1,0 +1,8 @@
+Vendor: Kestrel Hosting
+Invoice No. KH-2290
+PO-1003
+
+- Servers, December       600.00
+
+Total 600.00
+Account: 88201096

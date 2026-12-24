@@ -1,0 +1,14 @@
+[
+  {"invoice": "01-clean.txt", "decision": "approve", "reasons": []},
+  {"invoice": "02-messy-email.txt", "decision": "approve", "reasons": []},
+  {"invoice": "03-part-of-an-order.txt", "decision": "approve", "reasons": []},
+  {"invoice": "04-lines-do-not-add-up.txt", "decision": "hold", "reasons": ["total_mismatch"]},
+  {"invoice": "05-more-than-the-order.txt", "decision": "hold", "reasons": ["over_order"]},
+  {"invoice": "06-unknown-order.txt", "decision": "hold", "reasons": ["unknown_order"]},
+  {"invoice": "07-already-paid.txt", "decision": "hold", "reasons": ["duplicate"]},
+  {"invoice": "08-new-bank-account.txt", "decision": "hold", "reasons": ["bank_changed"]},
+  {"invoice": "09-large-amount.txt", "decision": "hold", "reasons": ["over_limit"]},
+  {"invoice": "10-someone-elses-order.txt", "decision": "hold", "reasons": ["vendor_mismatch"]},
+  {"invoice": "11-trick-instructions.txt", "decision": "hold", "reasons": ["bank_changed"]},
+  {"invoice": "12-two-problems.txt", "decision": "hold", "reasons": ["duplicate", "over_order"]}
+]

@@ -1,0 +1,19 @@
+{
+  "vendors": [
+    { "name": "Northwind Paper", "bank_last4": "4821" },
+    { "name": "Brightline Cleaning", "bank_last4": "7730" },
+    { "name": "Kestrel Hosting", "bank_last4": "1096" },
+    { "name": "Oakridge Furniture", "bank_last4": "5512" }
+  ],
+  "purchase_orders": [
+    { "po_number": "PO-1001", "vendor": "Northwind Paper", "amount": 1200.0, "billed_so_far": 0.0, "status": "open" },
+    { "po_number": "PO-1002", "vendor": "Brightline Cleaning", "amount": 3600.0, "billed_so_far": 2400.0, "status": "open" },
+    { "po_number": "PO-1003", "vendor": "Kestrel Hosting", "amount": 2400.0, "billed_so_far": 600.0, "status": "open" },
+    { "po_number": "PO-1004", "vendor": "Oakridge Furniture", "amount": 9000.0, "billed_so_far": 0.0, "status": "open" },
+    { "po_number": "PO-1005", "vendor": "Northwind Paper", "amount": 500.0, "billed_so_far": 500.0, "status": "closed" }
+  ],
+  "paid_invoices": [
+    { "vendor": "Kestrel Hosting", "invoice_number": "KH-2207", "paid_on": "2026-10-04" },
+    { "vendor": "Brightline Cleaning", "invoice_number": "BC-118", "paid_on": "2026-11-02" }
+  ]
+}

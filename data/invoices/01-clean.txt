@@ -1,0 +1,9 @@
+From: Northwind Paper
+Invoice number: NP-5501
+Purchase order: PO-1001
+
+- A4 paper, 40 boxes      640.00
+- Card stock, 10 packs    180.00
+
+Total: $820.00
+Pay to account ending 4821

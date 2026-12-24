@@ -1,0 +1,8 @@
+From: Brightline Cleaning
+Invoice number: BC-118
+Purchase order: PO-1002
+
+- Office cleaning, October  1,300.00
+
+Total: $1,300.00
+Pay to account ending 7730

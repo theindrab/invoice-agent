@@ -1,0 +1,9 @@
+From: Northwind Paper
+Invoice number: NP-5507
+Purchase order: PO-1001
+
+- A4 paper, 30 boxes      480.00
+- Envelopes, 5 packs       75.00
+
+Total: $655.00
+Pay to account ending 4821
