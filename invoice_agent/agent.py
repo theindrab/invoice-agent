@@ -1,4 +1,4 @@
-"""The agent loop. Every step runs through HOT Kit.
+"""The agent loop. Every step runs through steps.py.
 
     model proposes -> tools look things up -> model decides -> guardrail confirms
 
@@ -9,9 +9,8 @@ is down), the invoice is held for a person. It is never approved by accident.
 import json
 from dataclasses import dataclass, field
 
-from hot import BudgetExceeded, Meter, StepFailed, Tracer, call_with_retry
-
 from .guardrail import problems
+from .steps import BudgetExceeded, Meter, StepFailed, Tracer, call_with_retry
 from .tools import run_tool
 
 MAX_STEPS = 6

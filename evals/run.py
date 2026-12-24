@@ -18,10 +18,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from hot import Meter, Tracer  # noqa: E402
-
 from invoice_agent import Ledger, review  # noqa: E402
 from invoice_agent.__main__ import make_model  # noqa: E402
+from invoice_agent.steps import Meter, Tracer  # noqa: E402
 
 
 def score(model_name, guard=True):

@@ -8,9 +8,7 @@ version = "0.1.0"
 description = "An AI agent that checks supplier invoices. The model reads and proposes, plain code has the final say."
 requires-python = ">=3.11"
 license = "MIT"
-dependencies = [
-  "hot-kit @ git+https://github.com/theindrab/hot-kit@0d4a4ec",
-]
+dependencies = []
 
 [project.optional-dependencies]
 claude = ["anthropic>=2"]

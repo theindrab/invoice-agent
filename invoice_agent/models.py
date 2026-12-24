@@ -11,9 +11,8 @@ import json
 import re
 from dataclasses import dataclass
 
-from hot.cost import PRICES
-
 from .guardrail import AUTO_APPROVE_LIMIT, _accounts_in
+from .steps import PRICES
 from .tools import SCHEMAS
 
 # US dollars per million tokens (input, output), checked December 2026:
@@ -61,7 +60,7 @@ class ClaudeModel:
         if client is None:
             import anthropic
 
-            client = anthropic.Anthropic(max_retries=0)  # HOT Kit does the retries, so each one is traced
+            client = anthropic.Anthropic(max_retries=0)  # steps.py does the retries, so each one is traced
         self.name = name
         self.client = client
         # If a safety classifier declines a request, let the API try its fallback model.
@@ -94,7 +93,7 @@ class ClaudeModel:
             **self.fallback,
         )
         if response.stop_reason not in ("tool_use", "end_turn"):
-            raise RuntimeError(f"model stopped early: {response.stop_reason}")  # HOT Kit retries, then holds
+            raise RuntimeError(f"model stopped early: {response.stop_reason}")  # retried, then held
         calls = [Call(b.id, b.name, b.input) for b in response.content if b.type == "tool_use"]
         # Keep the whole reply, thinking blocks included: the API needs them back unchanged.
         history = [*messages, {"role": "assistant", "content": response.content}]

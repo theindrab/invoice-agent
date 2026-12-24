@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/theindrab/invoice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/theindrab/invoice-agent/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-1f2328)
-![Built on HOT Kit](https://img.shields.io/badge/built%20on-HOT%20Kit-a9823a)
 
 **An AI agent that checks supplier invoices. The model reads and proposes. Plain code has the final say.**
 
@@ -45,7 +44,7 @@ The guardrail overruled an approval: bank_changed.
 flowchart TB
     INV["Invoice text<br/>(untrusted)"] --> MODEL
 
-    subgraph HOT["HOT Kit wraps every step: retries + timeout, trace, cost + budget cap"]
+    subgraph STEPS["Around every step: retries + timeout, trace, cost + budget cap"]
         subgraph LOOP["Agent loop (at most 6 steps)"]
             MODEL["Model<br/>reads, decides what to look up"]
             TOOLS["Tools<br/>look_up_order · look_up_vendor<br/>find_payment · add_up"]
@@ -61,7 +60,7 @@ flowchart TB
     GUARD -- "all checks pass" --> OK["Approve"]
     GUARD -- "any problem" --> HOLD["Hold for a person<br/>with the reasons"]
     LOOP -. "no budget, no steps left,<br/>or model down" .-> HOLD
-    HOT -.-> TRACE[("Trace<br/>one line per step")]
+    STEPS -.-> TRACE[("Trace<br/>one line per step")]
 ```
 
 **How one invoice flows through it**
@@ -75,14 +74,15 @@ flowchart TB
 
 | File | What it does |
 |---|---|
-| [`agent.py`](invoice_agent/agent.py) | the loop, wrapped in HOT Kit |
+| [`agent.py`](invoice_agent/agent.py) | the loop |
+| [`steps.py`](invoice_agent/steps.py) | retries, timeout, trace and budget, around every step |
 | [`tools.py`](invoice_agent/tools.py) | what the model is allowed to do |
 | [`guardrail.py`](invoice_agent/guardrail.py) | the code that has the final say |
 | [`models.py`](invoice_agent/models.py) | Claude, and a free offline stand-in |
 | [`ledger.py`](invoice_agent/ledger.py) | the made-up company records |
 | [`evals/run.py`](evals/run.py) | scores the agent on 12 labelled invoices |
 
-## HOT metrics
+## Results
 
 Measured on the **offline stand-in model**, which follows fixed rules. These numbers prove that the loop, tools and guardrail work. They do **not** show how well a real model reads invoices; that run is next on the roadmap.
 

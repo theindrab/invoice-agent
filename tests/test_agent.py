@@ -1,12 +1,12 @@
 """The loop, the tools and the guardrail, on the free offline model."""
 
 import pytest
-from hot import Meter, Tracer
 
 from evals.run import ROOT, score
 from invoice_agent import Ledger, review
 from invoice_agent.guardrail import problems
 from invoice_agent.models import Call, OfflineModel, Reply
+from invoice_agent.steps import Meter, Tracer
 from invoice_agent.tools import run_tool
 
 LEDGER = Ledger()
